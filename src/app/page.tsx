@@ -62,7 +62,7 @@ export default function Home() {
             <CardHeader className="text-center">
               <CardTitle className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">TextGuard</CardTitle>
               <CardDescription className="pt-2 text-lg">
-                Your Last Quality Assurance Step
+                Your Last Step in Quality Assurance
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4 pt-6">
