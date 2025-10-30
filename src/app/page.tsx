@@ -7,8 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { PlayCircle, FolderOpen, HomeIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
-const QAC_WEBHOOK_URL = 'https://stage-n8n.10minuteschool.com/form/8d34401f-b480-43c6-8ed1-34b84f01efc3';
-const QAC_DRIVE_URL = 'https://drive.google.com/drive/folders/1eG6eECy0ky0drrf8YUUqqmra5dVoKsqs';
+const QAC_WEBHOOK_URL = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '';
+const QAC_DRIVE_URL = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '';
 
 const TOTAL_TIME = 10; // 10 seconds
 
@@ -32,13 +32,22 @@ export default function Home() {
   }, [timerState, timeLeft]);
 
   const handleStartProcess = () => {
-    window.open(QAC_WEBHOOK_URL, '_blank', 'noopener,noreferrer');
-    setTimerState('running');
-    setTimeLeft(TOTAL_TIME);
+    if (QAC_WEBHOOK_URL) {
+      window.open(QAC_WEBHOOK_URL, '_blank', 'noopener,noreferrer');
+      setTimerState('running');
+      setTimeLeft(TOTAL_TIME);
+    } else {
+      console.error("QAC_WEBHOOK_URL is not defined in your environment variables.");
+      // Optionally, show an error to the user
+    }
   };
 
   const handleOpenLink = (url: string) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      console.error("URL is not defined.");
+    }
   };
 
   const formatTime = (seconds: number) => {
