@@ -4,21 +4,10 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { FileUp, ScanLine, FolderOpen, BookText, ChevronRight } from "lucide-react";
+import { PlayCircle, ScanSearch, FolderOpen, BookText, CheckCircle2 } from "lucide-react";
 
-type Subject = {
-  name: string;
-  formUrl: string;
-  driveUrl: string;
-};
-
-const subjects: Subject[] = [
-  { name: 'Physics', formUrl: 'https://stage-n8n.10minuteschool.com/form/60c33afc-a5c8-4dac-b94c-0db4da3d6bbc', driveUrl: 'https://drive.google.com/drive/folders/1VwKPCcckg3EnHDyeIKrbhss629wzLIT4' },
-  { name: 'Chemistry', formUrl: 'https://stage-n8n.10minuteschool.com/form/3fc4d21a-3299-46a1-b947-2b8cd744ccc4', driveUrl: 'https://drive.google.com/drive/folders/10xxGJLD6bZizQhmqJp4zeE0LPalgAbTJ' },
-  { name: 'Math', formUrl: 'https://stage-n8n.10minuteschool.com/form/a8969775-0788-47ae-b236-058b1b0c841f', driveUrl: 'https://drive.google.com/drive/folders/1tb2EI68rq3qWUPa3eLUqsvjTzI94BuNl' },
-  { name: 'Biology', formUrl: 'https://stage-n8n.10minuteschool.com/form/541e701f-507d-4d82-9080-3fa1f5fb9fb3', driveUrl: 'https://drive.google.com/drive/folders/1omKchck0lRHoi1bxzhcjVgOwSz3Sh_Rt' },
-  { name: 'BEI', formUrl: 'https://stage-n8n.10minuteschool.com/form/52def22b-9d57-41b4-b5e6-0bcdcea5d3e1', driveUrl: 'https://drive.google.com/drive/folders/1fc8BheEFALeDFIBuFqrpy-_dKUM6rrm4' },
-];
+const QAC_WEBHOOK_URL = 'https://stage-n8n.10minuteschool.com/form/60c33afc-a5c8-4dac-b94c-0db4da3d6bbc';
+const QAC_DRIVE_URL = 'https://drive.google.com/drive/folders/1eG6eECy0ky0drrf8YUUqqmra5dVoKsqs';
 
 const SINGLE_PAGE_OCR_URL = 'https://advanced-ocr-tool-omega.vercel.app/';
 const MCQ_FORMATION_URL = 'https://sojibseucse62.github.io/pptx-doc-to-quiz-format/';
@@ -26,8 +15,7 @@ const MCQ_FORMATION_URL = 'https://sojibseucse62.github.io/pptx-doc-to-quiz-form
 const TOTAL_TIME = 150; // 2.5 minutes in seconds
 
 export default function Home() {
-  const [timerState, setTimerState] = useState<'idle' | 'selectingSubject' | 'running' | 'finished'>('idle');
-  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const [timerState, setTimerState] = useState<'idle' | 'running' | 'finished'>('idle');
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
 
   useEffect(() => {
@@ -46,12 +34,7 @@ export default function Home() {
   }, [timerState, timeLeft]);
 
   const handleStartProcess = () => {
-    setTimerState('selectingSubject');
-  };
-
-  const handleSubjectSelect = (subject: Subject) => {
-    setSelectedSubject(subject);
-    window.open(subject.formUrl, '_blank', 'noopener,noreferrer');
+    window.open(QAC_WEBHOOK_URL, '_blank', 'noopener,noreferrer');
     setTimerState('running');
   };
 
@@ -78,10 +61,10 @@ export default function Home() {
           <div className="animate-fade-in text-center">
             <div className="mb-8">
               <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl">
-                OCR Workflow Pro
+                QAC Bot
               </h1>
               <p className="mt-4 text-lg text-muted-foreground">
-                Click a button below to begin an automated OCR process.
+                Click a button below to begin the automated QAC process.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -90,8 +73,8 @@ export default function Home() {
                 className="shadow-lg hover:shadow-xl transition-shadow"
                 onClick={handleStartProcess}
               >
-                <FileUp className="mr-2 h-5 w-5" />
-                Start OCR Process
+                <PlayCircle className="mr-2 h-5 w-5" />
+                Start QAC
               </Button>
               <Button
                 size="lg"
@@ -99,7 +82,7 @@ export default function Home() {
                 className="shadow-lg hover:shadow-xl transition-shadow"
                 onClick={handleSinglePageOcr}
               >
-                <ScanLine className="mr-2 h-5 w-5" />
+                <ScanSearch className="mr-2 h-5 w-5" />
                 Single Page OCR
               </Button>
             </div>
@@ -109,33 +92,10 @@ export default function Home() {
           </div>
         );
 
-      case 'selectingSubject':
-        return (
-          <div className="animate-fade-in text-center w-full max-w-md">
-            <h2 className="text-3xl font-bold text-primary mb-8">
-              Choose Your Subject
-            </h2>
-            <div className="flex flex-col gap-4">
-              {subjects.map((subject) => (
-                <Button
-                  key={subject.name}
-                  size="lg"
-                  variant="outline"
-                  className="w-full justify-between hover:bg-accent/50"
-                  onClick={() => handleSubjectSelect(subject)}
-                >
-                  <span>{subject.name}</span>
-                  <ChevronRight className="h-5 w-5" />
-                </Button>
-              ))}
-            </div>
-          </div>
-        );
-
       case 'running':
         return (
           <div className="w-full max-w-md animate-fade-in space-y-6 text-center">
-             <h2 className="text-3xl font-bold text-primary">Processing: {selectedSubject?.name}</h2>
+             <h2 className="text-3xl font-bold text-primary">QAC in Progress...</h2>
              <p className="text-muted-foreground">Please keep this page open. Your results will be available shortly.</p>
             <div className="space-y-3">
               <Progress value={progress} className="h-4" />
@@ -151,16 +111,14 @@ export default function Home() {
         return (
           <div className="animate-fade-in text-center">
             <h2 className="text-3xl font-bold text-primary mb-4">
-              Find your OCRed file here
+              Find your QAC results here
             </h2>
-            <p className="text-muted-foreground mb-8">Your {selectedSubject?.name} file has been processed. You can now access the results.</p>
+            <p className="text-muted-foreground mb-8">Your QAC file has been processed. You can now access the results.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              {selectedSubject && (
-                <Button size="lg" onClick={() => handleOpenLink(selectedSubject.driveUrl)}>
+                <Button size="lg" onClick={() => handleOpenLink(QAC_DRIVE_URL)}>
                   <FolderOpen className="mr-2 h-5 w-5" />
-                  Open {selectedSubject.name} Folder
+                  Open QAC Results Folder
                 </Button>
-              )}
               <Button size="lg" variant="secondary" onClick={() => handleOpenLink(MCQ_FORMATION_URL)}>
                 <BookText className="mr-2 h-5 w-5" />
                 360 MCQ Formation
