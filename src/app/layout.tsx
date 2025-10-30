@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'OCR Workflow Pro',
-  description: 'An intelligent OCR workflow application.',
+  title: 'TextGuard',
+  description: 'Your Last Step in Quality Assurance.',
   icons: {
     icon: '/favicon-v2.ico',
   },
