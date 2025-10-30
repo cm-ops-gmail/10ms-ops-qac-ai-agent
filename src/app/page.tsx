@@ -60,7 +60,7 @@ export default function Home() {
         return (
           <Card className="w-full max-w-md animate-fade-in border-0 bg-transparent shadow-none">
             <CardHeader className="text-center">
-              <CardTitle className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">QAC Bot</CardTitle>
+              <CardTitle className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">QAC PROOFREADER</CardTitle>
               <CardDescription className="pt-2 text-lg">
                 Your automated Quality Assurance Checker.
               </CardDescription>
