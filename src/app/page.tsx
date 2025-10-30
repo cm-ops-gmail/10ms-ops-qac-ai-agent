@@ -75,7 +75,7 @@ export default function Home() {
                   Start QAC Process
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                    Clicking will open the n8n form to begin.
+                    Clicking will open a form to begin the process.
                 </p>
             </CardContent>
           </Card>
