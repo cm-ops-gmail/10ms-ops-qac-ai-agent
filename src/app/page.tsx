@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { PlayCircle, ScanSearch, FolderOpen, BookText, CheckCircle2 } from "lucide-react";
 
-const QAC_WEBHOOK_URL = 'https://stage-n8n.10minuteschool.com/form/60c33afc-a5c8-4dac-b94c-0db4da3d6bbc';
+const QAC_WEBHOOK_URL = 'https://stage-n8n.10minuteschool.com/form/8d34401f-b480-43c6-8ed1-34b84f01efc3';
 const QAC_DRIVE_URL = 'https://drive.google.com/drive/folders/1eG6eECy0ky0drrf8YUUqqmra5dVoKsqs';
 
 const SINGLE_PAGE_OCR_URL = 'https://advanced-ocr-tool-omega.vercel.app/';
