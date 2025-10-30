@@ -74,9 +74,6 @@ export default function Home() {
                   <PlayCircle className="mr-2 h-5 w-5" />
                   Start QAC Process
                 </Button>
-                <p className="text-xs text-muted-foreground">
-                    Clicking will open a form to begin the process.
-                </p>
             </CardContent>
           </Card>
         );
