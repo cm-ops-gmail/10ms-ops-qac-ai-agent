@@ -9,10 +9,9 @@ import { PlayCircle, ScanSearch, FolderOpen, BookText, CheckCircle2 } from "luci
 const QAC_WEBHOOK_URL = 'https://stage-n8n.10minuteschool.com/form/8d34401f-b480-43c6-8ed1-34b84f01efc3';
 const QAC_DRIVE_URL = 'https://drive.google.com/drive/folders/1eG6eECy0ky0drrf8YUUqqmra5dVoKsqs';
 
-const SINGLE_PAGE_OCR_URL = 'https://advanced-ocr-tool-omega.vercel.app/';
 const MCQ_FORMATION_URL = 'https://sojibseucse62.github.io/pptx-doc-to-quiz-format/';
 
-const TOTAL_TIME = 150; // 2.5 minutes in seconds
+const TOTAL_TIME = 10; // 2.5 minutes in seconds
 
 export default function Home() {
   const [timerState, setTimerState] = useState<'idle' | 'running' | 'finished'>('idle');
