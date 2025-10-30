@@ -4,7 +4,8 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { PlayCircle, FolderOpen } from "lucide-react";
+import { PlayCircle, FolderOpen, HomeIcon } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const QAC_WEBHOOK_URL = 'https://stage-n8n.10minuteschool.com/form/8d34401f-b480-43c6-8ed1-34b84f01efc3';
 const QAC_DRIVE_URL = 'https://drive.google.com/drive/folders/1eG6eECy0ky0drrf8YUUqqmra5dVoKsqs';
@@ -33,6 +34,7 @@ export default function Home() {
   const handleStartProcess = () => {
     window.open(QAC_WEBHOOK_URL, '_blank', 'noopener,noreferrer');
     setTimerState('running');
+    setTimeLeft(TOTAL_TIME);
   };
 
   const handleOpenLink = (url: string) => {
@@ -46,65 +48,76 @@ export default function Home() {
   };
 
   const progress = ((TOTAL_TIME - timeLeft) / TOTAL_TIME) * 100;
+  
+  const resetState = () => {
+    setTimerState('idle');
+    setTimeLeft(TOTAL_TIME);
+  }
 
   const renderContent = () => {
     switch (timerState) {
       case 'idle':
         return (
-          <div className="animate-fade-in text-center">
-            <div className="mb-8">
-              <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl">
-                QAC Bot
-              </h1>
-              <p className="mt-4 text-lg text-muted-foreground">
-                Click the button below to begin the automated QAC process.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="shadow-lg hover:shadow-xl transition-shadow"
-                onClick={handleStartProcess}
-              >
-                <PlayCircle className="mr-2 h-5 w-5" />
-                Start QAC
-              </Button>
-            </div>
-            <p className="mt-12 text-sm text-muted-foreground">
-              You will be redirected to our secure portal to complete your task.
-            </p>
-          </div>
+          <Card className="w-full max-w-md animate-fade-in border-0 bg-transparent shadow-none">
+            <CardHeader className="text-center">
+              <CardTitle className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">QAC Bot</CardTitle>
+              <CardDescription className="pt-2 text-lg">
+                Your automated Quality Assurance Checker.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center gap-4 pt-6">
+                <Button
+                  size="lg"
+                  className="w-full shadow-lg hover:shadow-primary/20 transition-all duration-300 transform hover:scale-105"
+                  onClick={handleStartProcess}
+                >
+                  <PlayCircle className="mr-2 h-5 w-5" />
+                  Start QAC Process
+                </Button>
+                <p className="text-xs text-muted-foreground">
+                    Clicking will open the n8n form to begin.
+                </p>
+            </CardContent>
+          </Card>
         );
 
       case 'running':
         return (
-          <div className="w-full max-w-md animate-fade-in space-y-6 text-center">
-             <h2 className="text-3xl font-bold text-primary">QAC in Progress...</h2>
-             <p className="text-muted-foreground">Please keep this page open. Your results will be available shortly.</p>
-            <div className="space-y-3">
-              <Progress value={progress} className="h-4" />
-              <div className="flex justify-between text-lg font-mono font-semibold text-accent">
-                <span>Time Remaining</span>
-                <span>{formatTime(timeLeft)}</span>
+          <Card className="w-full max-w-md animate-fade-in border-0 bg-transparent shadow-none">
+            <CardHeader className="text-center">
+              <CardTitle className="text-3xl font-bold text-primary">QAC in Progress...</CardTitle>
+              <CardDescription className="pt-2">
+                Please keep this page open. Your results will be available shortly.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6 pt-4">
+              <div className="space-y-3">
+                <Progress value={progress} className="h-3" />
+                <div className="flex justify-between text-sm font-mono font-semibold text-muted-foreground">
+                  <span>Time Remaining</span>
+                  <span>{formatTime(timeLeft)}</span>
+                </div>
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         );
 
       case 'finished':
         return (
-          <div className="animate-fade-in text-center">
-            <h2 className="text-3xl font-bold text-primary mb-4">
-              Find your QAC results here
-            </h2>
-            <p className="text-muted-foreground mb-8">Your QAC file has been processed. You can now access the results.</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" onClick={() => handleOpenLink(QAC_DRIVE_URL)}>
-                  <FolderOpen className="mr-2 h-5 w-5" />
-                  Open QAC Results Folder
-                </Button>
-            </div>
-          </div>
+          <Card className="w-full max-w-md animate-fade-in border-0 bg-transparent shadow-none">
+            <CardHeader className="text-center">
+               <CardTitle className="text-3xl font-bold text-primary">Process Complete</CardTitle>
+              <CardDescription className="pt-2">
+                Your QAC files have been processed and are ready for review.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center gap-4 pt-6">
+              <Button size="lg" className="w-full" onClick={() => handleOpenLink(QAC_DRIVE_URL)}>
+                <FolderOpen className="mr-2 h-5 w-5" />
+                Open QAC Results
+              </Button>
+            </CardContent>
+          </Card>
         );
 
       default:
@@ -113,20 +126,22 @@ export default function Home() {
   };
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-background p-8 transition-all duration-500">
-      <header className="absolute top-8 left-8 text-left">
-        <h1 className="text-xl font-bold text-foreground">10 Minute School</h1>
-        <p className="text-md text-muted-foreground">Content Operations</p>
-      </header>
-      <div className="absolute top-8 right-8">
+    <main className="relative flex min-h-screen flex-col items-center justify-center bg-background p-4 transition-colors duration-500">
+      <div className="absolute top-6 left-6 text-left">
+        <h1 className="text-lg font-bold text-foreground">10 Minute School</h1>
+        <p className="text-sm text-muted-foreground">Content Operations</p>
+      </div>
+      <div className="absolute top-6 right-6">
         <Button
-          variant="outline"
-          onClick={() => window.location.reload()}
+          variant="ghost"
+          size="icon"
+          onClick={resetState}
         >
-          HOME
+          <HomeIcon className="h-5 w-5" />
+          <span className="sr-only">Home</span>
         </Button>
       </div>
-      <div className="flex flex-col items-center justify-center w-full max-w-2xl">
+      <div className="flex w-full items-center justify-center">
         {renderContent()}
       </div>
     </main>
