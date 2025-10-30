@@ -4,14 +4,12 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { PlayCircle, ScanSearch, FolderOpen, BookText, CheckCircle2 } from "lucide-react";
+import { PlayCircle, FolderOpen } from "lucide-react";
 
 const QAC_WEBHOOK_URL = 'https://stage-n8n.10minuteschool.com/form/8d34401f-b480-43c6-8ed1-34b84f01efc3';
 const QAC_DRIVE_URL = 'https://drive.google.com/drive/folders/1eG6eECy0ky0drrf8YUUqqmra5dVoKsqs';
 
-const MCQ_FORMATION_URL = 'https://sojibseucse62.github.io/pptx-doc-to-quiz-format/';
-
-const TOTAL_TIME = 10; // 2.5 minutes in seconds
+const TOTAL_TIME = 10; // 10 seconds
 
 export default function Home() {
   const [timerState, setTimerState] = useState<'idle' | 'running' | 'finished'>('idle');
@@ -105,10 +103,6 @@ export default function Home() {
                   <FolderOpen className="mr-2 h-5 w-5" />
                   Open QAC Results Folder
                 </Button>
-              <Button size="lg" variant="secondary" onClick={() => handleOpenLink(MCQ_FORMATION_URL)}>
-                <BookText className="mr-2 h-5 w-5" />
-                360 MCQ Formation
-              </Button>
             </div>
           </div>
         );
