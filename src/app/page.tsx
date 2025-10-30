@@ -38,10 +38,6 @@ export default function Home() {
     setTimerState('running');
   };
 
-  const handleSinglePageOcr = () => {
-    window.open(SINGLE_PAGE_OCR_URL, '_blank', 'noopener,noreferrer');
-  };
-
   const handleOpenLink = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -64,7 +60,7 @@ export default function Home() {
                 QAC Bot
               </h1>
               <p className="mt-4 text-lg text-muted-foreground">
-                Click a button below to begin the automated QAC process.
+                Click the button below to begin the automated QAC process.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -75,15 +71,6 @@ export default function Home() {
               >
                 <PlayCircle className="mr-2 h-5 w-5" />
                 Start QAC
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="shadow-lg hover:shadow-xl transition-shadow"
-                onClick={handleSinglePageOcr}
-              >
-                <ScanSearch className="mr-2 h-5 w-5" />
-                Single Page OCR
               </Button>
             </div>
             <p className="mt-12 text-sm text-muted-foreground">
