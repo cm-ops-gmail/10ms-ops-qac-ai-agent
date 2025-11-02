@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { PlayCircle, FolderOpen, HomeIcon, LoaderCircle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 const QAC_WEBHOOK_URL = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '';
 const QAC_DRIVE_URL = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '';
@@ -83,7 +82,7 @@ export default function Home() {
 
       case 'running':
         return (
-          <div className="w-full text-center animate-fade-in">
+          <div className="w-full max-w-md text-center animate-fade-in">
             <div className="flex items-center justify-center">
               <LoaderCircle className="h-12 w-12 animate-spin text-primary" />
             </div>
@@ -142,11 +141,9 @@ export default function Home() {
             </Button>
         </div>
 
-        <Card className="w-full max-w-lg bg-card/80 backdrop-blur-sm border-border/50 shadow-2xl shadow-black/20 z-10">
-            <CardContent className="p-8 md:p-12">
+        <div className="z-10 flex flex-col items-center justify-center w-full max-w-lg p-8 md:p-12">
             {renderContent()}
-            </CardContent>
-        </Card>
+        </div>
     </main>
   );
 }
