@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'TextGuard',
+  title: 'QAC Bot',
   description: 'Your Last Step in Quality Assurance.',
   icons: {
     icon: '/favicon-v2.ico',
