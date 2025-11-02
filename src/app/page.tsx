@@ -65,7 +65,7 @@ export default function Home() {
       case 'idle':
         return (
           <div className="text-center animate-fade-in">
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-primary to-white text-transparent bg-clip-text">QAC AI Agent</h1>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-primary to-white text-transparent bg-clip-text">QAC AI Agent</h1>
             <p className="mt-4 text-xl md:text-2xl text-muted-foreground">Your Intelligent QA Assistant</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-y-4">
               <Button
