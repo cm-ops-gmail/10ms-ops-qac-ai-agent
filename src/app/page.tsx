@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { PlayCircle, FolderOpen, HomeIcon, LoaderCircle } from "lucide-react";
+import { FolderOpen, HomeIcon, LoaderCircle } from "lucide-react";
 
 const QAC_WEBHOOK_URL = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '';
 const QAC_DRIVE_URL = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '';
@@ -54,7 +54,7 @@ export default function Home() {
   };
 
   const progress = ((TOTAL_TIME - timeLeft) / TOTAL_TIME) * 100;
-  
+
   const resetState = () => {
     setTimerState('idle');
     setTimeLeft(TOTAL_TIME);
@@ -65,16 +65,20 @@ export default function Home() {
       case 'idle':
         return (
           <div className="text-center animate-fade-in">
-            <h1 className="pb-2 text-4xl sm:text-5xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-primary to-white text-transparent bg-clip-text">QAC AI Agent</h1>
-            <p className="mt-4 text-xl md:text-2xl text-muted-foreground">Your Intelligent QA Assistant</p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-y-4">
+            <h1 className="pb-6 text-6xl sm:text-12xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-primary to-white text-transparent bg-clip-text whitespace-nowrap">
+              QAC AI Agent
+            </h1>
+            <p className="mt-6 text-2xl md:text-3xl text-muted-foreground">
+              Your Intelligent QA Assistant
+            </p>
+            <div className="mt-12 flex flex-col items-center justify-center gap-y-6">
               <Button
                 size="lg"
-                className="w-full max-w-xs shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all duration-300 transform hover:scale-105"
+                className="group relative overflow-hidden bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shadow-2xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 transform hover:scale-105 font-semibold py-6 px-12 rounded-xl min-w-[280px]"
                 onClick={handleStartProcess}
               >
-                <PlayCircle className="mr-2 h-5 w-5" />
-                Start QAC Process
+                <span className="relative z-10 text-2xl font-bold tracking-wide">Start QAC Process</span>
+                <div className="absolute inset-0 -top-[2px] bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               </Button>
             </div>
           </div>
@@ -104,13 +108,17 @@ export default function Home() {
         return (
           <div className="text-center animate-fade-in">
             <h2 className="text-3xl font-bold text-foreground">Process Complete</h2>
-            <p className="mt-2 text-muted-foreground">
+            <p className="mt-2 text-muted-foreground whitespace-nowrap">
               Your QAC files have been processed and are ready for review.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4">
-              <Button size="lg" className="w-full max-w-xs" onClick={() => handleOpenLink(QAC_DRIVE_URL)}>
-                <FolderOpen className="mr-2 h-5 w-5" />
-                Open QAC Results
+              <Button 
+                size="lg" 
+                className="group w-full max-w-xs py-6 px-8 text-lg font-semibold" 
+                onClick={() => handleOpenLink(QAC_DRIVE_URL)}
+              >
+                <FolderOpen className="mr-3 h-6 w-6 transition-transform group-hover:scale-110" />
+                <span>Open QAC Results</span>
               </Button>
             </div>
           </div>
@@ -123,27 +131,27 @@ export default function Home() {
 
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center p-4 transition-colors duration-500 overflow-hidden">
-        <div className="absolute inset-0 h-full w-full bg-background bg-[radial-gradient(#1f2e45_1px,transparent_1px)] [background-size:32px_32px]"></div>
+      <div className="absolute inset-0 h-full w-full bg-background bg-[radial-gradient(#1f2e45_1px,transparent_1px)] [background-size:32px_32px]"></div>
 
-        <div className="absolute top-6 left-6 text-left">
-            <h1 className="text-lg font-bold text-foreground">10 Minute School</h1>
-            <p className="text-sm text-muted-foreground">Content Operations</p>
-        </div>
-        <div className="absolute top-6 right-6">
-            <Button
-            variant="ghost"
-            size="icon"
-            onClick={resetState}
-            className="text-muted-foreground hover:text-foreground hover:bg-card"
-            >
-            <HomeIcon className="h-5 w-5" />
-            <span className="sr-only">Home</span>
-            </Button>
-        </div>
+      <div className="absolute top-6 left-6 text-left">
+        <h1 className="text-lg font-bold text-foreground">10 Minute School</h1>
+        <p className="text-sm text-muted-foreground">Content Operations</p>
+      </div>
+      <div className="absolute top-6 right-6">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={resetState}
+          className="text-muted-foreground hover:text-foreground hover:bg-card"
+        >
+          <HomeIcon className="h-5 w-5" />
+          <span className="sr-only">Home</span>
+        </Button>
+      </div>
 
-        <div className="z-10 flex flex-col items-center justify-center w-full max-w-lg p-8 md:p-12">
-            {renderContent()}
-        </div>
+      <div className="z-10 flex flex-col items-center justify-center w-full max-w-lg p-8 md:p-12">
+        {renderContent()}
+      </div>
     </main>
   );
 }
