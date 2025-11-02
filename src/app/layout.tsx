@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'QAC Bot',
+  title: 'QAC AI Agent',
   description: 'Your Intelligent QA Assistant.',
   icons: {
     icon: '/favicon-v2.ico',

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { PlayCircle, FolderOpen, HomeIcon, LoaderCircle } from "lucide-react";
 
-const QAC_WEBHOOK_URL = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || 'https://stage-n8n.10minuteschool.com/form/8d34401f-b480-43c6-8ed1-34b84f01efc3';
+const QAC_WEBHOOK_URL = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '';
 const QAC_DRIVE_URL = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '';
 
 const TOTAL_TIME = 10; // 10 seconds
@@ -67,12 +67,12 @@ export default function Home() {
       case 'idle':
         return (
           <div className="text-center animate-fade-in">
-            <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl">QAC Bot</h1>
-            <p className="mt-2 text-lg text-muted-foreground">Your Intelligent QA Assistant</p>
+            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">QAC AI Agent</h1>
+            <p className="mt-4 text-lg text-muted-foreground">Your Intelligent QA Assistant</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-y-4">
               <Button
                 size="lg"
-                className="w-full max-w-xs shadow-lg hover:shadow-primary/20 transition-all duration-300 transform hover:scale-105"
+                className="w-full max-w-xs shadow-lg shadow-cyan-500/10 hover:shadow-cyan-500/20 transition-all duration-300 transform hover:scale-105"
                 onClick={handleStartProcess}
               >
                 <PlayCircle className="mr-2 h-5 w-5" />
@@ -86,7 +86,7 @@ export default function Home() {
         return (
           <div className="w-full max-w-md text-center animate-fade-in">
             <div className="flex items-center justify-center">
-              <LoaderCircle className="h-12 w-12 animate-spin text-primary" />
+              <LoaderCircle className="h-12 w-12 animate-spin text-cyan-400" />
             </div>
             <h2 className="mt-6 text-3xl font-bold text-foreground">QAC in Progress...</h2>
             <p className="mt-2 text-muted-foreground">
@@ -124,7 +124,7 @@ export default function Home() {
   };
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-background p-4 transition-colors duration-500">
+    <main className="relative flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4 transition-colors duration-500">
       <div className="absolute top-6 left-6 text-left">
         <h1 className="text-lg font-bold text-foreground">10 Minute School</h1>
         <p className="text-sm text-muted-foreground">Content Operations</p>
@@ -134,6 +134,7 @@ export default function Home() {
           variant="ghost"
           size="icon"
           onClick={resetState}
+          className="text-slate-400 hover:text-white hover:bg-slate-800"
         >
           <HomeIcon className="h-5 w-5" />
           <span className="sr-only">Home</span>
