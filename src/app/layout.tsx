@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
   title: 'QAC Bot',
-  description: 'Your Last Step in Quality Assurance.',
+  description: 'Your Intelligent QA Assistant.',
   icons: {
     icon: '/favicon-v2.ico',
   },
