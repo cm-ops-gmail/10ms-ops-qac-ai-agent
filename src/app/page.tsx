@@ -10,6 +10,16 @@ const TOTAL_TIME = 10; // 10 seconds
 export default function Home() {
   const [timerState, setTimerState] = useState<'idle' | 'running' | 'finished'>('idle');
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
+  const [isClient, setIsClient] = useState(false);
+
+  // Get environment variables - these are replaced at build time
+  const qacWebhookUrl = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL;
+  const qacDriveUrl = process.env.NEXT_PUBLIC_QAC_DRIVE_URL;
+
+  // Set client-side flag after hydration
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     if (timerState !== 'running') return;
@@ -27,22 +37,37 @@ export default function Home() {
   }, [timerState, timeLeft]);
 
   const handleStartProcess = () => {
-    const qacWebhookUrl = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL;
-    if (qacWebhookUrl) {
-      window.open(qacWebhookUrl, '_blank', 'noopener,noreferrer');
-      setTimerState('running');
-      setTimeLeft(TOTAL_TIME);
-    } else {
-      console.error("QAC_WEBHOOK_URL is not defined or available.");
+    if (!isClient) return;
+    
+    try {
+      if (qacWebhookUrl && qacWebhookUrl.trim() !== '') {
+        window.open(qacWebhookUrl, '_blank', 'noopener,noreferrer');
+        setTimerState('running');
+        setTimeLeft(TOTAL_TIME);
+      } else {
+        console.error("QAC_WEBHOOK_URL is not defined or available.");
+        alert("Configuration error: Webhook URL is not set. Please check your environment variables.");
+      }
+    } catch (error) {
+      console.error("Error starting QAC process:", error);
+      alert("An error occurred while starting the process. Please try again.");
     }
   };
 
   const handleOpenLink = (baseUrl: 'drive') => {
-    const url = baseUrl === 'drive' ? process.env.NEXT_PUBLIC_QAC_DRIVE_URL : '';
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      console.error("URL is not defined.");
+    if (!isClient) return;
+    
+    try {
+      const url = baseUrl === 'drive' ? qacDriveUrl : '';
+      if (url && url.trim() !== '') {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        console.error("URL is not defined.");
+        alert("Configuration error: Drive URL is not set. Please check your environment variables.");
+      }
+    } catch (error) {
+      console.error("Error opening link:", error);
+      alert("An error occurred while opening the link. Please try again.");
     }
   };
 
@@ -60,9 +85,6 @@ export default function Home() {
   }
 
   const renderContent = () => {
-    const qacWebhookUrl = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL;
-    const qacDriveUrl = process.env.NEXT_PUBLIC_QAC_DRIVE_URL;
-
     switch (timerState) {
       case 'idle':
         return (
@@ -79,6 +101,7 @@ export default function Home() {
                 className="group relative overflow-hidden bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shadow-2xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 transform hover:scale-105 font-semibold py-6 px-12 rounded-xl min-w-[280px]"
                 onClick={handleStartProcess}
                 disabled={!qacWebhookUrl}
+                suppressHydrationWarning
               >
                  {!qacWebhookUrl ? (
                   <span className="relative z-10 text-2xl font-bold tracking-wide">Loading...</span>
@@ -124,6 +147,7 @@ export default function Home() {
                 className="group w-full max-w-xs py-6 px-8 text-lg font-semibold" 
                 onClick={() => handleOpenLink('drive')}
                 disabled={!qacDriveUrl}
+                suppressHydrationWarning
               >
                 <FolderOpen className="mr-3 h-6 w-6 transition-transform group-hover:scale-110" />
                 <span>Open QAC Results</span>
