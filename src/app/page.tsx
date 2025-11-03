@@ -12,10 +12,16 @@ export default function Home() {
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
   const [qacWebhookUrl, setQacWebhookUrl] = useState('');
   const [qacDriveUrl, setQacDriveUrl] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setQacWebhookUrl(process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '');
-    setQacDriveUrl(process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '');
+    // Use a timeout to ensure env variables are loaded.
+    const timer = setTimeout(() => {
+      setQacWebhookUrl(process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '');
+      setQacDriveUrl(process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '');
+      setIsLoading(false);
+    }, 100); // A small delay can help ensure vars are available.
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -39,7 +45,8 @@ export default function Home() {
       setTimerState('running');
       setTimeLeft(TOTAL_TIME);
     } else {
-      console.error("QAC_WEBHOOK_URL is not defined in your environment variables.");
+      // This should ideally not be reached if the button is disabled correctly.
+      console.error("QAC_WEBHOOK_URL is not defined or available.");
     }
   };
 
@@ -80,8 +87,13 @@ export default function Home() {
                 size="lg"
                 className="group relative overflow-hidden bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shadow-2xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 transform hover:scale-105 font-semibold py-6 px-12 rounded-xl min-w-[280px]"
                 onClick={handleStartProcess}
+                disabled={isLoading || !qacWebhookUrl}
               >
-                <span className="relative z-10 text-2xl font-bold tracking-wide">Start QAC Process</span>
+                 {isLoading ? (
+                  <span className="relative z-10 text-2xl font-bold tracking-wide">Loading...</span>
+                ) : (
+                  <span className="relative z-10 text-2xl font-bold tracking-wide">Start QAC Process</span>
+                )}
                 <div className="absolute inset-0 -top-[2px] bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               </Button>
             </div>
@@ -120,6 +132,7 @@ export default function Home() {
                 size="lg" 
                 className="group w-full max-w-xs py-6 px-8 text-lg font-semibold" 
                 onClick={() => handleOpenLink(qacDriveUrl)}
+                disabled={!qacDriveUrl}
               >
                 <FolderOpen className="mr-3 h-6 w-6 transition-transform group-hover:scale-110" />
                 <span>Open QAC Results</span>
