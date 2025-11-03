@@ -5,14 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { FolderOpen, HomeIcon, LoaderCircle } from "lucide-react";
 
-const QAC_WEBHOOK_URL = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '';
-const QAC_DRIVE_URL = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '';
-
 const TOTAL_TIME = 10; // 10 seconds
 
 export default function Home() {
   const [timerState, setTimerState] = useState<'idle' | 'running' | 'finished'>('idle');
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
+  const [qacWebhookUrl, setQacWebhookUrl] = useState('');
+  const [qacDriveUrl, setQacDriveUrl] = useState('');
+
+  useEffect(() => {
+    setQacWebhookUrl(process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '');
+    setQacDriveUrl(process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '');
+  }, []);
 
   useEffect(() => {
     if (timerState !== 'running') return;
@@ -30,8 +34,8 @@ export default function Home() {
   }, [timerState, timeLeft]);
 
   const handleStartProcess = () => {
-    if (QAC_WEBHOOK_URL) {
-      window.open(QAC_WEBHOOK_URL, '_blank', 'noopener,noreferrer');
+    if (qacWebhookUrl) {
+      window.open(qacWebhookUrl, '_blank', 'noopener,noreferrer');
       setTimerState('running');
       setTimeLeft(TOTAL_TIME);
     } else {
@@ -115,7 +119,7 @@ export default function Home() {
               <Button 
                 size="lg" 
                 className="group w-full max-w-xs py-6 px-8 text-lg font-semibold" 
-                onClick={() => handleOpenLink(QAC_DRIVE_URL)}
+                onClick={() => handleOpenLink(qacDriveUrl)}
               >
                 <FolderOpen className="mr-3 h-6 w-6 transition-transform group-hover:scale-110" />
                 <span>Open QAC Results</span>
