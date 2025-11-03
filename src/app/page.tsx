@@ -11,9 +11,6 @@ export default function Home() {
   const [timerState, setTimerState] = useState<'idle' | 'running' | 'finished'>('idle');
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
 
-  const qacWebhookUrl = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL || '';
-  const qacDriveUrl = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || '';
-
   useEffect(() => {
     if (timerState !== 'running') return;
 
@@ -30,6 +27,7 @@ export default function Home() {
   }, [timerState, timeLeft]);
 
   const handleStartProcess = () => {
+    const qacWebhookUrl = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL;
     if (qacWebhookUrl) {
       window.open(qacWebhookUrl, '_blank', 'noopener,noreferrer');
       setTimerState('running');
@@ -39,7 +37,8 @@ export default function Home() {
     }
   };
 
-  const handleOpenLink = (url: string) => {
+  const handleOpenLink = (baseUrl: 'drive') => {
+    const url = baseUrl === 'drive' ? process.env.NEXT_PUBLIC_QAC_DRIVE_URL : '';
     if (url) {
       window.open(url, '_blank', 'noopener,noreferrer');
     } else {
@@ -61,11 +60,14 @@ export default function Home() {
   }
 
   const renderContent = () => {
+    const qacWebhookUrl = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL;
+    const qacDriveUrl = process.env.NEXT_PUBLIC_QAC_DRIVE_URL;
+
     switch (timerState) {
       case 'idle':
         return (
           <div className="text-center animate-fade-in">
-            <h1 className="pb-6 text-6xl sm:text-12xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-primary to-white text-transparent bg-clip-text whitespace-nowrap">
+            <h1 className="pb-6 text-6xl sm:text-12xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-blue-500 to-white text-transparent bg-clip-text whitespace-nowrap">
               QAC AI Agent
             </h1>
             <p className="mt-6 text-2xl md:text-3xl text-muted-foreground">
@@ -120,7 +122,7 @@ export default function Home() {
               <Button 
                 size="lg" 
                 className="group w-full max-w-xs py-6 px-8 text-lg font-semibold" 
-                onClick={() => handleOpenLink(qacDriveUrl)}
+                onClick={() => handleOpenLink('drive')}
                 disabled={!qacDriveUrl}
               >
                 <FolderOpen className="mr-3 h-6 w-6 transition-transform group-hover:scale-110" />
