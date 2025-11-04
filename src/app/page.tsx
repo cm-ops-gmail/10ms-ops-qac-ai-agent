@@ -12,9 +12,11 @@ export default function Home() {
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
   const [isClient, setIsClient] = useState(false);
 
-  // Get environment variables - these are replaced at build time
-  const qacWebhookUrl = process.env.NEXT_PUBLIC_QAC_WEBHOOK_URL;
-  const qacDriveUrl = process.env.NEXT_PUBLIC_QAC_DRIVE_URL;
+  // Hardcoded n8n webhook URL
+  const qacWebhookUrl = "https://stage-n8n.10minuteschool.com/form/217aed73-7bd7-472e-aef0-16dd508a1fed";
+  
+  // Optional: Keep Drive URL as env variable or hardcode it too
+  const qacDriveUrl = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || "";
 
   // Set client-side flag after hydration
   useEffect(() => {
@@ -37,17 +39,18 @@ export default function Home() {
   }, [timerState, timeLeft]);
 
   const handleStartProcess = () => {
-    if (!isClient) return;
+    console.log("Starting QAC process...");
+    
+    if (!isClient) {
+      console.warn("Client not ready yet");
+      return;
+    }
     
     try {
-      if (qacWebhookUrl && qacWebhookUrl.trim() !== '') {
-        window.open(qacWebhookUrl, '_blank', 'noopener,noreferrer');
-        setTimerState('running');
-        setTimeLeft(TOTAL_TIME);
-      } else {
-        console.error("QAC_WEBHOOK_URL is not defined or available.");
-        alert("Configuration error: Webhook URL is not set. Please check your environment variables.");
-      }
+      console.log("Opening n8n webhook:", qacWebhookUrl);
+      window.open(qacWebhookUrl, '_blank', 'noopener,noreferrer');
+      setTimerState('running');
+      setTimeLeft(TOTAL_TIME);
     } catch (error) {
       console.error("Error starting QAC process:", error);
       alert("An error occurred while starting the process. Please try again.");
@@ -62,7 +65,7 @@ export default function Home() {
       if (url && url.trim() !== '') {
         window.open(url, '_blank', 'noopener,noreferrer');
       } else {
-        console.error("URL is not defined.");
+        console.error("Drive URL is not defined.");
         alert("Configuration error: Drive URL is not set. Please check your environment variables.");
       }
     } catch (error) {
@@ -100,10 +103,9 @@ export default function Home() {
                 size="lg"
                 className="group relative overflow-hidden bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shadow-2xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 transform hover:scale-105 font-semibold py-6 px-12 rounded-xl min-w-[280px]"
                 onClick={handleStartProcess}
-                disabled={!qacWebhookUrl}
-                suppressHydrationWarning
+                disabled={!isClient}
               >
-                 {!qacWebhookUrl ? (
+                {!isClient ? (
                   <span className="relative z-10 text-2xl font-bold tracking-wide">Loading...</span>
                 ) : (
                   <span className="relative z-10 text-2xl font-bold tracking-wide">Start QAC Process</span>
@@ -147,7 +149,6 @@ export default function Home() {
                 className="group w-full max-w-xs py-6 px-8 text-lg font-semibold" 
                 onClick={() => handleOpenLink('drive')}
                 disabled={!qacDriveUrl}
-                suppressHydrationWarning
               >
                 <FolderOpen className="mr-3 h-6 w-6 transition-transform group-hover:scale-110" />
                 <span>Open QAC Results</span>
