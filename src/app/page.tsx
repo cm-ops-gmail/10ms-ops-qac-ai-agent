@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { FolderOpen, HomeIcon, LoaderCircle } from "lucide-react";
 
-const TOTAL_TIME = 10; // 10 seconds
+const TOTAL_TIME = 100; // 10 seconds
 
 export default function Home() {
   const [timerState, setTimerState] = useState<'idle' | 'running' | 'finished'>('idle');
