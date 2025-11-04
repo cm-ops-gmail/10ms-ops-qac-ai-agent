@@ -12,11 +12,9 @@ export default function Home() {
   const [timeLeft, setTimeLeft] = useState(TOTAL_TIME);
   const [isClient, setIsClient] = useState(false);
 
-  // Hardcoded n8n webhook URL
+  // Hardcoded URLs
   const qacWebhookUrl = "https://stage-n8n.10minuteschool.com/form/217aed73-7bd7-472e-aef0-16dd508a1fed";
-  
-  // Optional: Keep Drive URL as env variable or hardcode it too
-  const qacDriveUrl = process.env.NEXT_PUBLIC_QAC_DRIVE_URL || "";
+  const qacDriveUrl = "https://drive.google.com/drive/folders/1va4BXRzj00vggsSAyzlJNlK3a8tF-Hmh?usp=sharing";
 
   // Set client-side flag after hydration
   useEffect(() => {
@@ -57,20 +55,18 @@ export default function Home() {
     }
   };
 
-  const handleOpenLink = (baseUrl: 'drive') => {
-    if (!isClient) return;
+  const handleOpenDrive = () => {
+    if (!isClient) {
+      console.warn("Client not ready yet");
+      return;
+    }
     
     try {
-      const url = baseUrl === 'drive' ? qacDriveUrl : '';
-      if (url && url.trim() !== '') {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else {
-        console.error("Drive URL is not defined.");
-        alert("Configuration error: Drive URL is not set. Please check your environment variables.");
-      }
+      console.log("Opening Google Drive folder:", qacDriveUrl);
+      window.open(qacDriveUrl, '_blank', 'noopener,noreferrer');
     } catch (error) {
-      console.error("Error opening link:", error);
-      alert("An error occurred while opening the link. Please try again.");
+      console.error("Error opening Google Drive:", error);
+      alert("An error occurred while opening Google Drive. Please try again.");
     }
   };
 
@@ -147,8 +143,8 @@ export default function Home() {
               <Button 
                 size="lg" 
                 className="group w-full max-w-xs py-6 px-8 text-lg font-semibold" 
-                onClick={() => handleOpenLink('drive')}
-                disabled={!qacDriveUrl}
+                onClick={handleOpenDrive}
+                disabled={!isClient}
               >
                 <FolderOpen className="mr-3 h-6 w-6 transition-transform group-hover:scale-110" />
                 <span>Open QAC Results</span>
